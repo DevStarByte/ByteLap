@@ -40,7 +40,7 @@ public partial class Main : Node3D
     {
         var args = OS.GetCmdlineUserArgs();
         if (args.Contains("--selftest")) { GetTree().Quit(SelfTest.Run()); return; }
-        if (args.Contains("--calibrate")) { SelfTest.Calibrate(); GetTree().Quit(); return; }
+        if (args.Contains("--calibrate")) { SelfTest.Calibrate(int.TryParse(args.LastOrDefault(), out int n) ? n : 0); GetTree().Quit(); return; }
 
         Data = SaveData.Load();
         BuildEnvironment();
@@ -76,13 +76,16 @@ public partial class Main : Node3D
             AmbientLightSource = Godot.Environment.AmbientSource.Sky,
             TonemapMode = Godot.Environment.ToneMapper.Filmic,
             SsaoEnabled = true, // contact shadows under cars, barriers and stands (Forward+)
-            FogEnabled = true, FogLightColor = new Color(0.7f, 0.8f, 0.92f), FogDensity = 0.0015f,
+            FogEnabled = true, FogLightColor = new Color(0.7f, 0.8f, 0.92f), FogDensity = 0.0003f, // light enough that the overview camera stays clear
+            AdjustmentEnabled = true, AdjustmentContrast = 1.1f, AdjustmentSaturation = 1.15f, // Filmic flattens colour a bit
         };
         AddChild(new WorldEnvironment { Environment = env });
         var sun = new DirectionalLight3D { ShadowEnabled = true, LightEnergy = 1.15f, DirectionalShadowMaxDistance = 160 };
         sun.RotationDegrees = new Vector3(-50, -35, 0);
         AddChild(sun);
-        AddChild(new MeshInstance3D { Mesh = new PlaneMesh { Size = new Vector2(4000, 4000) }, Position = new Vector3(0, -0.05f, 0), MaterialOverride = Models.Mat(new Color(0.42f, 0.62f, 0.3f)) });
+        var grass = Models.Mat(new Color(0.42f, 0.62f, 0.3f));
+        AddChild(new MeshInstance3D { Mesh = new PlaneMesh { Size = new Vector2(4000, 4000) }, Position = new Vector3(0, -0.05f, 0), MaterialOverride = grass });
+        AddChild(new Mood { M = this, Env = env, Sun = sun, Ground = grass });
     }
 
     // ---------- AIs and tracks ----------

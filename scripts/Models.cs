@@ -182,6 +182,7 @@ public class CarModel
     readonly MeshInstance3D[] body, wheels = new MeshInstance3D[4], spokes = new MeshInstance3D[4];
     readonly Node3D[] hubs = new Node3D[4];
     Material lastBody, lastWheel;
+    Tween pop;
     Vector2 lastPos;
     float spin, lastSpeed, lastClock, roll, pitch;
     bool placed;
@@ -239,9 +240,24 @@ public class CarModel
         chassis.Rotation = new Vector3(roll, 0, pitch);
     }
 
+    // Quick squash-and-stretch so a new leader is easy to spot.
+    void Pop()
+    {
+        pop?.Kill();
+        chassis.Scale = new Vector3(0.85f, 1.5f, 0.85f);
+        pop = chassis.CreateTween();
+        pop.TweenProperty(chassis, "scale", Vector3.One, 0.45f).SetTrans(Tween.TransitionType.Elastic).SetEase(Tween.EaseType.Out);
+    }
+
     public void Paint(Material bodyMat, Material wheelMat)
     {
-        if (bodyMat != lastBody) { foreach (var m in body) m.MaterialOverride = bodyMat; foreach (var m in spokes) m.MaterialOverride = bodyMat; }
+        if (bodyMat != lastBody)
+        {
+            foreach (var m in body) m.MaterialOverride = bodyMat;
+            foreach (var m in spokes) m.MaterialOverride = bodyMat;
+            // Only the leader and player paints are opaque, so turning opaque means "just took the lead".
+            if (bodyMat is BaseMaterial3D { Transparency: BaseMaterial3D.TransparencyEnum.Disabled } && chassis.IsInsideTree()) Pop();
+        }
         if (wheelMat != lastWheel) foreach (var m in wheels) m.MaterialOverride = wheelMat;
         lastBody = bodyMat; lastWheel = wheelMat;
     }

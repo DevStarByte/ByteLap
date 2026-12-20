@@ -4,7 +4,7 @@ using System.Text.Json;
 using Godot;
 
 // godot-mono --headless --path . -- --selftest     checks; exit code = failures
-// godot-mono --headless --path . -- --calibrate    trains on every track and prints lap times, to set medal times
+// godot-mono --headless --path . -- --calibrate [n] trains on every track (or track n, from 1) and prints lap times, to set medal times
 public static class SelfTest
 {
     public static int Run()
@@ -62,12 +62,13 @@ public static class SelfTest
         return fails;
     }
 
-    public static void Calibrate()
+    public static void Calibrate(int only)
     {
         var cfg = new AiConfig();
         cfg.Apply(AiConfig.Styles[1]); // time attack
         for (int k = 0; k < Track.All.Length; k++)
         {
+            if (only > 0 && k != only - 1) continue;
             var race = new Race(Track.Get(k), cfg, 1, null, new Random(k + 1));
             var sw = System.Diagnostics.Stopwatch.StartNew();
             var marks = new System.Collections.Generic.List<string>();

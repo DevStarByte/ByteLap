@@ -7,16 +7,17 @@ using Godot;
 public class Track
 {
     // Medal times in seconds: bronze, silver, gold. Bronze on a track opens the next one.
+    // From `-- --calibrate` (time attack, 120 generations, best B): gold = B, silver = B x 1.07, bronze = B x 1.3.
     public record Def(string Name, float Width, float[] Medals, Vector2[] Ctrl);
 
     public static readonly Def[] All =
     {
-        new("Sunset Loop", 16, new[] { 0f, 0f, 0f }, new Vector2[] { new(50, 140), new(70, 60), new(160, 36), new(260, 66), new(340, 44), new(364, 124), new(310, 210), new(220, 180), new(150, 240), new(66, 220) }),
-        new("Kettle Bay", 15, new[] { 0f, 0f, 0f }, new Vector2[] { new(60, 60), new(340, 60), new(390, 150), new(340, 240), new(250, 240), new(200, 150), new(150, 240), new(60, 240), new(20, 150) }),
-        new("Hairpin Pass", 15, new[] { 0f, 0f, 0f }, new Vector2[] { new(50, 50), new(350, 50), new(356, 112), new(140, 120), new(140, 170), new(350, 176), new(350, 236), new(50, 236) }),
-        new("Crown Ridge", 14, new[] { 0f, 0f, 0f }, new Vector2[] { new(40, 240), new(40, 60), new(110, 150), new(180, 50), new(250, 150), new(320, 60), new(390, 60), new(390, 240) }),
-        new("Switchback", 14, new[] { 0f, 0f, 0f }, new Vector2[] { new(40, 240), new(40, 50), new(120, 50), new(120, 190), new(190, 190), new(190, 50), new(270, 50), new(270, 190), new(340, 190), new(340, 50), new(380, 80), new(380, 250) }),
-        new("Serpent", 13, new[] { 0f, 0f, 0f }, new Vector2[] { new(30, 50), new(100, 105), new(170, 35), new(240, 105), new(310, 35), new(390, 70), new(390, 240), new(310, 185), new(240, 255), new(170, 185), new(100, 255), new(30, 220) }),
+        new("Sunset Loop", 16, new[] { 25.3f, 20.8f, 19.4f }, new Vector2[] { new(50, 140), new(70, 60), new(160, 36), new(260, 66), new(340, 44), new(364, 124), new(310, 210), new(220, 180), new(150, 240), new(66, 220) }),
+        new("Kettle Bay", 15, new[] { 31.6f, 26.0f, 24.2f }, new Vector2[] { new(60, 60), new(340, 60), new(390, 150), new(340, 240), new(250, 240), new(200, 150), new(150, 240), new(60, 240), new(20, 150) }),
+        new("Hairpin Pass", 15, new[] { 46.3f, 38.1f, 35.6f }, new Vector2[] { new(50, 50), new(350, 50), new(356, 112), new(140, 120), new(140, 170), new(350, 176), new(350, 236), new(50, 236) }),
+        new("Crown Ridge", 14, new[] { 42.7f, 35.1f, 32.8f }, new Vector2[] { new(40, 240), new(40, 60), new(110, 150), new(180, 50), new(250, 150), new(320, 60), new(390, 60), new(390, 240) }),
+        new("Switchback", 14, new[] { 51.6f, 42.4f, 39.6f }, new Vector2[] { new(40, 240), new(40, 50), new(120, 50), new(120, 190), new(190, 190), new(190, 50), new(270, 50), new(270, 190), new(340, 190), new(340, 50), new(380, 80), new(380, 250) }),
+        new("Serpent", 13, new[] { 42.4f, 34.9f, 32.5f }, new Vector2[] { new(30, 50), new(100, 105), new(170, 35), new(240, 105), new(310, 35), new(390, 70), new(390, 240), new(310, 185), new(240, 255), new(170, 185), new(100, 255), new(30, 220) }),
     };
 
     static readonly Track[] cache = new Track[All.Length];
